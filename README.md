@@ -1,4 +1,4 @@
-# CAPS AD — Sistema de Fichas Inteligentes
+# 📋 CAPS AD — Sistema de Fichas Inteligentes
 
 > Sistema de gerenciamento de fichas de pacientes do **CAPS AD Teresina**, desenvolvido como aplicação desktop offline com interface web integrada.
 
@@ -10,15 +10,17 @@
 2. [Arquitetura do Sistema](#arquitetura-do-sistema)
 3. [Estrutura de Arquivos](#estrutura-de-arquivos)
 4. [Requisitos](#requisitos)
-5. [Instalação e Compilação](#instalação-e-compilação)
-6. [Primeiro Acesso](#primeiro-acesso)
-7. [Funcionalidades](#funcionalidades)
-8. [Segurança](#segurança)
-9. [API — Endpoints](#api--endpoints)
-10. [Banco de Dados](#banco-de-dados)
-11. [Acesso em Rede Local](#acesso-em-rede-local)
-12. [Manutenção e Backup](#manutenção-e-backup)
-13. [Solução de Problemas](#solução-de-problemas)
+5. [Dependências — requirements.txt](#dependências--requirementstxt)
+6. [Instalação e Compilação](#instalação-e-compilação)
+7. [Primeiro Acesso](#primeiro-acesso)
+8. [Funcionalidades](#funcionalidades)
+9. [Funcionalidades](#funcionalidades)
+10. [Segurança](#segurança)
+11. [API — Endpoints](#api--endpoints)
+12. [Banco de Dados](#banco-de-dados)
+13. [Acesso em Rede Local](#acesso-em-rede-local)
+14. [Manutenção e Backup](#manutenção-e-backup)
+15. [Solução de Problemas](#solução-de-problemas)
 
 ---
 
@@ -85,8 +87,24 @@ CAPS AD/
 ├── login.html          ← Tela de login
 ├── CAPS_AD.spec        ← Configuração do PyInstaller
 ├── build.bat           ← Script de compilação (execute este)
-└── icone.ico           ← Ícone do executável e atalho
+├── requirements.txt    ← Dependências Python do projeto
+├── icone.ico           ← Ícone do executável e atalho
+└── assets/             ← Arquivos estáticos da interface (CSS e JS)
+    ├── style.css       ← Estilos globais da interface
+    ├── app.js          ← Lógica e interatividade do frontend
+    └── ...             ← Demais arquivos CSS e JS
 ```
+
+> **Sobre a pasta `assets/`:** ela contém os arquivos CSS e JavaScript que compõem o frontend do sistema. Esses arquivos são empacotados junto ao executável pelo PyInstaller e servidos pelo Flask em tempo de execução. Ao adicionar novos arquivos na pasta `assets/`, certifique-se de referenciá-la no `CAPS_AD.spec` dentro da lista `datas` para que sejam incluídos na compilação:
+>
+> ```python
+> datas = [
+>     ('index.html',  '.'),
+>     ('login.html',  '.'),
+>     ('assets',      'assets'),   # ← inclui toda a pasta assets
+>     ('static',      'static'),
+> ]
+> ```
 
 ### Arquivos gerados após compilação
 
@@ -129,6 +147,32 @@ CAPS AD/
 
 ---
 
+## Dependências — requirements.txt
+
+O arquivo `requirements.txt` lista todas as bibliotecas externas necessárias para compilar e executar o sistema em modo de desenvolvimento. Seu conteúdo é:
+
+```
+flask>=2.3.0
+pyinstaller>=6.0.0
+```
+
+Para instalar todas as dependências de uma só vez, abra o Prompt de Comando na pasta do projeto e execute:
+
+```bash
+pip install -r requirements.txt
+```
+
+**Por que apenas duas dependências?**
+
+O Flask já instala automaticamente suas sub-dependências (`werkzeug`, `jinja2`, `click`, `itsdangerous`). Tudo o mais que o `app.py` importa — `sqlite3`, `threading`, `hashlib`, `secrets`, `json`, `time`, `webbrowser`, `logging`, `platform`, `socket` — já faz parte da **biblioteca padrão do Python** e não precisa ser instalado.
+
+| Pacote        | Finalidade                                         |
+| ------------- | -------------------------------------------------- |
+| `flask`       | Servidor web local que serve a interface e a API   |
+| `pyinstaller` | Empacota tudo em um único `.exe` para distribuição |
+
+---
+
 ## Instalação e Compilação
 
 ### Passo 1 — Instalar o Python
@@ -142,14 +186,18 @@ CAPS AD/
 
 ### Passo 2 — Baixar os arquivos do projeto
 
-Certifique-se de que os seguintes arquivos estão todos na **mesma pasta**:
+Certifique-se de que os seguintes arquivos e pastas estão todos no **mesmo diretório**:
 
 - `app.py`
 - `index.html`
 - `login.html`
 - `CAPS_AD.spec`
 - `build.bat`
+- `requirements.txt`
 - `icone.ico`
+- `assets/` (pasta com os arquivos CSS e JS da interface)
+
+> Antes de compilar, instale as dependências conforme descrito na seção [Dependências — requirements.txt](#dependências--requirementstxt).
 
 ### Passo 3 — Executar o compilador
 
