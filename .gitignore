@@ -1,0 +1,7 @@
+.venv
+dist
+build
+CAPS_AD.spec
+.secret_key
+*.db
+*.json

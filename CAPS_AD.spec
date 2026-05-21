@@ -4,10 +4,12 @@
 
 block_cipher = None
 
+# AQUI: O oauth_client.json foi adicionado para ser embutido na raiz do .exe
 datas = [
     ('index.html',  '.'),
     ('login.html',  '.'),
     ('static',      'static'),
+    ('oauth_client.json', '.')
 ]
 
 a = Analysis(
@@ -15,6 +17,7 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=datas,
+    # AQUI: Adicionadas as bibliotecas do Google para evitar erros "ModuleNotFoundError" no .exe final
     hiddenimports=[
         'flask',
         'werkzeug',
@@ -22,6 +25,10 @@ a = Analysis(
         'jinja2',
         'click',
         'itsdangerous',
+        'googleapiclient.discovery',
+        'google.oauth2.credentials',
+        'google_auth_oauthlib.flow',
+        'google.auth.transport.requests'
     ],
     hookspath=[],
     runtime_hooks=[],
@@ -49,5 +56,5 @@ exe = EXE(
     upx_exclude=[],
     runtime_tmpdir=None,
     console=False,
-    icon='icone.ico',
+    icon='icone-caps.ico',
 )
